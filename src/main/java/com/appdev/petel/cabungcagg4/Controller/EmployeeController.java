@@ -6,27 +6,39 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@RestController 
-@RequestMapping(method = RequestMethod.GET, path = "/api/employee") 
-public class EmployeeController { 
+@RestController
+@RequestMapping(path = "/api/employee")
+public class EmployeeController {
 
-    @Autowired 
-    EmployeeService eserv; 
+    @Autowired
+    EmployeeService eserv;
 
-    @GetMapping("/print") 
-    public String print() { 
-        return "Hello, Vince Cabungcag"; 
-    } 
+    @GetMapping("/print")
+    public String print() {
+        return "Hello, Vince Cabungcag";
+    }
 
-    // Create of CRUD  
-    @PostMapping("/postemployeerecord") 
-    public EmployeeEntity postEmployeeRecord(@RequestBody EmployeeEntity employee) { 
-        return eserv.postEmployeeRecord(employee); 
-    } 
+    // CREATE of CRUD
+    @PostMapping("/postemployeerecord")
+    public EmployeeEntity postEmployeeRecord(@RequestBody EmployeeEntity employee) {
+        return eserv.postEmployeeRecord(employee);
+    }
 
-    // Read of CRUD  
-    @GetMapping("/getAllEmployees") 
-    public List<EmployeeEntity> getAllEmployees() { 
-        return eserv.getAllEmployees(); 
-    } 
+    // READ of CRUD
+    @GetMapping("/getAllEmployees")
+    public List<EmployeeEntity> getAllEmployees() {
+        return eserv.getAllEmployees();
+    }
+
+    // UPDATE of CRUD
+    @PutMapping("/updateEmployee/{id}")
+    public EmployeeEntity updateEmployee(@PathVariable Long id, @RequestBody EmployeeEntity updatedEmployee) {
+        return eserv.updateEmployee(id, updatedEmployee);
+    }
+
+    // DELETE of CRUD
+    @DeleteMapping("/deleteEmployee/{id}")
+    public String deleteEmployee(@PathVariable Long id) {
+        return eserv.deleteEmployee(id);
+    }
 }
